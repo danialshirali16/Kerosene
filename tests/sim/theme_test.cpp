@@ -1053,6 +1053,13 @@ namespace {
 void rtlTest(WsHarness& h) {
     const std::string rtlLabel = u8"اندازه (GTA VI 12).";
     const std::string marked = "\xE2\x81\xA7" + rtlLabel + "\xE2\x81\xA9";
+    writeFile(h.root + "mods/Kerosene/themes/rtl_slider.ini",
+              "name = RTL Slider Fixture\nslider_color = #417080\nslider_fill_color = #35B29C\n"
+              "slider_knob_color = #FC8706\nslider_knob_size = 9\n");
+    ui::reloadThemes();
+    const int theme = ui::themeByFile("rtl_slider.ini");
+    h.check(theme >= 0, "the RTL slider theme is available");
+    if (theme >= 0) ui::settings.accent = theme;
     const int page = ui::create("RTL layout fixture");
     float value = 0.f;
     ui::get(page).real(rtlLabel, &value, 0.f, 4.f, 1.f, "%.0f", "Layout fixture");
@@ -1084,6 +1091,23 @@ void rtlTest(WsHarness& h) {
     h.check(left >= 0.f && left < right && right < rtlLabelX, "the slider moves left with its chevrons in reading order");
     h.tap(VK_RIGHT);
     h.check(value == 1.f, "Right still increases a mirrored slider");
+    h.shot("theme_rtl_slider_quarter");
+    struct Span { float x = -1.f, w = 0.f; } track, fill, knob;
+    for (const std::string& line : readLines(h.root + "theme_rtl_slider_quarter.txt")) {
+        Span span;
+        float y, height;
+        unsigned colour;
+        if (sscanf(line.c_str(), "R %f %f %f %f %x", &span.x, &y, &span.w, &height, &colour) != 5) continue;
+        if (colour == 0x417080FF) track = span;
+        if (colour == 0x35B29CFF) fill = span;
+        if (colour == 0xFC8706FF) knob = span;
+    }
+    const float tolerance = ui::PX(1.1f);
+    h.check(track.x >= 0.f && fill.x >= 0.f && std::abs(fill.x - track.x) <= tolerance &&
+                std::abs(fill.w - track.w * 0.25f) <= tolerance,
+            "the RTL slider fills a quarter of the track from the physical left after pressing Right");
+    h.check(knob.x >= 0.f && fill.x >= 0.f && std::abs(knob.x + knob.w * 0.5f - (fill.x + fill.w)) <= tolerance,
+            "the RTL slider knob sits at the moving end of the fill");
     h.tap(VK_LEFT);
     h.check(value == 0.f, "Left still decreases a mirrored slider");
 
