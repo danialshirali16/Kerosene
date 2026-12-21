@@ -16,10 +16,10 @@ The locale files are in `data/locales/`:
   only to check that each translation keeps the same format placeholders.
 - One file per language with its overrides: `zh-CN.ini` (Simplified Chinese), `fr-FR.ini` (French), `de-DE.ini`
   (German), `it-IT.ini` (Italian, 0.14.1), `pl-PL.ini` (Polish, 0.12.1), `es-MX.ini` (Latin American Spanish), `pt-BR.ini` (Brazilian Portuguese),
-  `ru-RU.ini` (Russian), `tr-TR.ini` (Turkish), `ko-KR.ini` (Korean, 0.14.2).
+  `ru-RU.ini` (Russian), `tr-TR.ini` (Turkish), `ko-KR.ini` (Korean, 0.14.2), `fa-IR.ini` (Persian, right to left).
 
-0.14.2: every language has all of the menu's texts. Those that were still in English (about 13,900) were translated
-by Claude (AI) from the English, with each file's own terms; each file marks them under a
+The 0.14.2 release updated the existing locales to cover all menu text. Entries that were still in English (about
+13,900) were translated by Claude (AI) from the English, with each file's own terms; each file marks them under a
 `# 0.14.2: the texts that were still in English, translated by Claude (AI)` line. Corrections are welcome, the same way
 as any translation. Short HUD labels whose translation is much longer than the English (BRK, STALL, PASS...) and a few
 key names stay in English on purpose.
@@ -28,8 +28,11 @@ If a target-language key is missing, the English text is shown. A translation wh
 don't match its `en-US.ini` entry, or that has a `%` and no `en-US.ini` entry, is skipped at load (the log says
 which) and English is shown, because a mismatched placeholder would crash the game. The supported language values in
 `settings.ini` are the file names above (`en-US`, `zh-CN`, `fr-FR`, `de-DE`, `it-IT`, `pl-PL`, `es-MX`, `pt-BR`, `ru-RU`,
-`tr-TR`, `ko-KR`), the codes in `kLanguages` (`src/i18n.cpp`): a locale file whose code isn't there isn't offered, and an
+`tr-TR`, `ko-KR`, `fa-IR`), the codes in `kLanguages` (`src/i18n.cpp`): a locale file whose code isn't there isn't offered, and an
 unsupported value falls back to English.
+
+Persian translates menu text and category labels. Vehicle, ped, weapon, place, animation and wardrobe names use
+the English fallback so those lists remain searchable by name. The locale file marks machine-assisted additions.
 
 ## Adding a language
 

@@ -135,7 +135,7 @@ start the game from Vodka's own launcher, not the Americas Launcher.
 - **Sandbox:** 24 toys, from Tornado, Black Hole and Vehicle Gun to Super Punch, Telekinesis, Meteor Shower and Zombie
   Mode
 - **Menu:** Search All (type to find anything in the menu), Favorites, Remember Options, Key Bindings, hotkeys on
-  keyboard or pad, 11 languages, themes, addons, the Workshop, and Reset Kerosene
+  keyboard or pad, 12 languages, themes, addons, the Workshop, and Reset Kerosene
 
 Every feature and its status: [docs/FEATURES.md](docs/FEATURES.md) and [kerosene.gg](https://kerosene.gg/#status).
 No badge means checked in game; **EXP** means built on game functions not yet confirmed in game (Settings >
@@ -144,10 +144,11 @@ Experimental Options can lock them); **N/A** means the game has no function for 
 
 ## Languages
 
-English, 简体中文, 한국어, Français, Deutsch, Italiano, Polski, Español (Latinoamérica), Português (Brasil), Русский and
-Türkçe. Choose one in **Settings > Language**, then reload the plugins. Every menu text is translated in each of them.
-Item, weapon, vehicle and clothing names are the game's own in each language where Kerosene has them; people's and
-places' names stay in English. To translate or fix a translation: [docs/TRANSLATING.md](docs/TRANSLATING.md).
+English, 简体中文, 한국어, Français, Deutsch, Italiano, Polski, Español (Latinoamérica), Português (Brasil), Русский,
+Türkçe and فارسی. Choose one in **Settings > Language**, then reload the plugins. In Persian, the menu reads from
+right to left. The Persian locale covers menu text and category labels, with English fallback for game names and
+untranslated strings. Other locales use the game's own item, weapon, vehicle and clothing names where available.
+See [docs/TRANSLATING.md](docs/TRANSLATING.md) to add or correct a translation.
 
 ## Controls
 

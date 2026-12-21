@@ -39,6 +39,7 @@ each one is in.
   [Holacarlely](https://github.com/Holacarlely) (#336, Freeze Time In Menu, and the Wear Their Clothes texts in English and Chinese;
   #337, 96 missing texts in English and Chinese), [MarcoDo](https://github.com/MarcoDo) (#204, Italian),
   [bscyn](https://github.com/bscyn) (#360, Korean), [bugycugy](https://github.com/bugycugy) (#352, the rest of Turkish), [fraustiz](https://github.com/fraustiz) (#370, the 1,755 French texts that had none),
+  [danialshirali16](https://github.com/danialshirali16) (#99, right-to-left menu and Persian translation),
   [LexingtonCV2-hub](https://github.com/LexingtonCV2-hub) (#309, the 0.13.x Chinese report),
   [Solilord](https://github.com/Solilord) (#206, Wardrobe Anywhere: the game's own wardrobe through the story script's controller;
   made to work away from safehouses after D-E-N-U's report),

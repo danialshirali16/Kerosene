@@ -1049,6 +1049,54 @@ void fontTest(WsHarness& h) {
     h.frames(4);
 }
 
+namespace {
+void rtlTest(WsHarness& h) {
+    const std::string rtlLabel = u8"اندازه (GTA VI 12).";
+    const std::string marked = "\xE2\x81\xA7" + rtlLabel + "\xE2\x81\xA9";
+    const int page = ui::create("RTL layout fixture");
+    float value = 0.f;
+    ui::get(page).real(rtlLabel, &value, 0.f, 4.f, 1.f, "%.0f", "Layout fixture");
+    ui::push(page);
+    h.frames(10);
+    h.shot("theme_ltr_slider");
+
+    const bool loaded = i18n::setLanguage("fa-IR");
+    h.check(loaded && i18n::isRtl() && i18n::tr("English (US)") != "English (US)", "Persian is selectable and loads its locale");
+    h.check(i18n::forDisplay("12 / 34") == "12 / 34" && i18n::forDisplay(marked) == marked,
+            "RTL formatting leaves counters and already marked text alone");
+    h.frames(10);
+    h.shot("theme_rtl_slider");
+
+    auto place = [&](const char* frame, const std::string& value, int align) {
+        for (const std::string& line : readLines(h.root + frame + ".txt")) {
+            float x, y, size;
+            unsigned colour;
+            int actualAlign, offset = 0;
+            if (sscanf(line.c_str(), "T %f %f %f %x %d %n", &x, &y, &size, &colour, &actualAlign, &offset) == 5 &&
+                actualAlign == align && line.compare(size_t(offset), std::string::npos, value) == 0) return x;
+        }
+        return -1.f;
+    };
+    const float ltrLabel = place("theme_ltr_slider", rtlLabel, 0);
+    const float rtlLabelX = place("theme_rtl_slider", marked, 2);
+    const float left = place("theme_rtl_slider", "<", 0), right = place("theme_rtl_slider", ">", 2);
+    h.check(ltrLabel >= 0.f && rtlLabelX > ltrLabel, "the RTL label is marked and moves to the right edge");
+    h.check(left >= 0.f && left < right && right < rtlLabelX, "the slider moves left with its chevrons in reading order");
+    h.tap(VK_RIGHT);
+    h.check(value == 1.f, "Right still increases a mirrored slider");
+    h.tap(VK_LEFT);
+    h.check(value == 0.f, "Left still decreases a mirrored slider");
+
+    ui::textInput("Value", "ABC123", {});
+    h.frames(3);
+    h.shot("theme_rtl_input");
+    h.check(place("theme_rtl_input", "ABC123", 0) >= 0.f, "editable identifiers stay left-aligned");
+    h.tap(VK_ESCAPE);
+    i18n::setLanguage("en-US");
+    ui::pop();
+}
+}  // namespace
+
 bool themeTest(WsHarness& h) {
     h.attach();
     printf("== 0.13.5 themes: the menu under each theme\n");
@@ -1074,6 +1122,7 @@ bool themeTest(WsHarness& h) {
     studioTest(h);
     effectsTest(h);
     fontTest(h);
+    rtlTest(h);
     ui::settings.accent = 0;
     h.frames(3);
     h.tap(VK_F7);
